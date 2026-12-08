@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="meter_registry"/>
+        <attribute name="authors" value="Tuvshintugs"/>
+        <attribute name="about" value="APL121 BD2 - main menu loop and bubble sort by debt"/>
+        <attribute name="saved" value="2026-12-08 12:00:00 PM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Flowgorithm-д struct байхгүй тул нэг айлыг 2 массиваар дүрсэлнэ: apt[i] - тоот, debt[i] - өр."/>
+            <declare name="apt" type="Integer" array="True" size="5"/>
+            <declare name="debt" type="Real" array="True" size="5"/>
+            <declare name="count" type="Integer" array="False" size=""/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <comment text="C программд энд loadData() файлаас ачаална."/>
+            <assign variable="apt[0]" expression="101"/>
+            <assign variable="debt[0]" expression="18000"/>
+            <assign variable="apt[1]" expression="103"/>
+            <assign variable="debt[1]" expression="160000"/>
+            <assign variable="apt[2]" expression="201"/>
+            <assign variable="debt[2]" expression="6400"/>
+            <assign variable="apt[3]" expression="202"/>
+            <assign variable="debt[3]" expression="1800"/>
+            <assign variable="apt[4]" expression="301"/>
+            <assign variable="debt[4]" expression="51000"/>
+            <assign variable="count" expression="5"/>
+            <do expression="choice != 0">
+                <output expression="&quot;1. Бүх айлыг харах  2. Өрөөр эрэмбэлэх  0. Гарах&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                            <output expression="apt[i] &amp; &quot; тоот, өр: &quot; &amp; debt[i]" newline="True"/>
+                        </for>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <call expression="SortByDebt(apt, debt, count)"/>
+                                <output expression="&quot;Өрөөр эрэмбэллээ.&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="choice == 0">
+                                    <then>
+                                        <comment text="C программд энд saveData() файлд хадгална."/>
+                                        <output expression="&quot;Хадгаллаа. Баяртай!&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Буруу сонголт!&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="SortByDebt" type="None" variable="">
+        <parameters>
+            <parameter name="apt" type="Integer" array="True"/>
+            <parameter name="debt" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Bubble sort: өр ихээс бага руу. Хөрш хоёрыг харьцуулж, буруу дараалалтай бол хоёр массивт зэрэг солино."/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="tempApt" type="Integer" array="False" size=""/>
+            <declare name="tempDebt" type="Real" array="False" size=""/>
+            <for variable="i" start="0" end="count - 2" direction="inc" step="1">
+                <for variable="j" start="0" end="count - 2 - i" direction="inc" step="1">
+                    <if expression="debt[j] &lt; debt[j + 1]">
+                        <then>
+                            <assign variable="tempApt" expression="apt[j]"/>
+                            <assign variable="apt[j]" expression="apt[j + 1]"/>
+                            <assign variable="apt[j + 1]" expression="tempApt"/>
+                            <assign variable="tempDebt" expression="debt[j]"/>
+                            <assign variable="debt[j]" expression="debt[j + 1]"/>
+                            <assign variable="debt[j + 1]" expression="tempDebt"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
