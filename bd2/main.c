@@ -1,6 +1,7 @@
 /* APL121 Бие даалт №2 — Байрны тоолуурын бүртгэл */
 #include <stdio.h>
-#include <stdlib.h>   
+#include <stdlib.h>   /* atoi */
+#include <string.h>   /* strlen, strcpy */
 
 #define MAX_HOUSEHOLDS 100
 #define MAX_MONTHS     12
